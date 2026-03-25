@@ -1,0 +1,33 @@
+from django.db import models
+
+class Product(models.Model):
+    CATEGORY_CHOICES = [
+        ('Shirt', 'Shirt'),
+        ('Pants', 'Pants'),
+        ('Shorts', 'Shorts'),
+        ('Jacket', 'Jacket'),
+        ('Shoes', 'Shoes'),
+        ('Caps', 'Caps'),
+        
+    ]
+    
+    name = models.CharField(max_length=255)
+    category = models.CharField(max_length=50, choices=CATEGORY_CHOICES, default='Shirt')
+    size = models.CharField(max_length=10, default='M') # S, M, L, XL
+    price = models.DecimalField(max_digits=10, decimal_places=2)
+    description = models.TextField()
+    is_sold = models.BooleanField(default=False) # This is your "Order Management" trigger
+    image = models.ImageField(upload_to='products/', null=True, blank=True)
+    
+    def __str__(self):
+        return f"{self.name} ({self.size})"
+    
+class Order(models.Model):
+    full_name = models.CharField(max_length=100)
+    address = models.TextField()
+    total_paid = models.DecimalField(max_digits=10, decimal_places=2)
+    created_at = models.DateTimeField(auto_now_add=True)
+    items = models.ManyToManyField(Product)
+
+    def __str__(self):
+        return f"Order {self.id} by {self.full_name}"
