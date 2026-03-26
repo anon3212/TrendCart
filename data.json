@@ -1,0 +1,271 @@
+[
+{
+  "model": "store.product",
+  "pk": 8,
+  "fields": {
+    "name": "Uniqlo Cargo Pants",
+    "category": "Pants",
+    "size": "M",
+    "price": "350.00",
+    "description": "Good Condition!",
+    "is_sold": false,
+    "image": "products/uniqlo_cargo_pants.png"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 9,
+  "fields": {
+    "name": "Jordan Shorts",
+    "category": "Shorts",
+    "size": "L",
+    "price": "200.00",
+    "description": "Great Condition!",
+    "is_sold": false,
+    "image": "products/jordan_shorts.png"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 10,
+  "fields": {
+    "name": "Uniqlo Polo shirt",
+    "category": "Shirt",
+    "size": "L",
+    "price": "500.00",
+    "description": "No issue",
+    "is_sold": false,
+    "image": "products/uniqlo_polo_shirt.png"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 11,
+  "fields": {
+    "name": "The Rock Shirt",
+    "category": "Shirt",
+    "size": "s",
+    "price": "300.00",
+    "description": "Great",
+    "is_sold": false,
+    "image": "products/the_rock_shirt.png"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 12,
+  "fields": {
+    "name": "POYO Shirt",
+    "category": "Shirt",
+    "size": "M",
+    "price": "300.00",
+    "description": "Great",
+    "is_sold": false,
+    "image": "products/poyo_shirt.png"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 13,
+  "fields": {
+    "name": "Nike Jogger Pants",
+    "category": "Pants",
+    "size": "XL",
+    "price": "450.00",
+    "description": "Great",
+    "is_sold": false,
+    "image": "products/nike_jogger_pants.png"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 14,
+  "fields": {
+    "name": "Abercrombie Polo shirt",
+    "category": "Shirt",
+    "size": "S",
+    "price": "300.00",
+    "description": "Great",
+    "is_sold": false,
+    "image": "products/abercrombie_poloshirt.png"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 15,
+  "fields": {
+    "name": "Bape Snapback Cap",
+    "category": "Caps",
+    "size": "L",
+    "price": "1500.00",
+    "description": "BNEW",
+    "is_sold": false,
+    "image": "products/Bape_Snapback_Cap.png"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 16,
+  "fields": {
+    "name": "LA Snapback Cap",
+    "category": "Caps",
+    "size": "M",
+    "price": "1300.00",
+    "description": "BNEW",
+    "is_sold": false,
+    "image": "products/LA_Snapback_Cap.png"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 17,
+  "fields": {
+    "name": "Stussy Snapback Cap",
+    "category": "Caps",
+    "size": "M",
+    "price": "1700.00",
+    "description": "BNEW",
+    "is_sold": false,
+    "image": "products/Stussy_Snapback_Cap.png"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 18,
+  "fields": {
+    "name": "Loewe OnCloud",
+    "category": "Shirt",
+    "size": "43",
+    "price": "2800.00",
+    "description": "Thrifted",
+    "is_sold": false,
+    "image": "products/Loewe_OnCloud.png"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 19,
+  "fields": {
+    "name": "NB FuelCell Supercomp Trainer v3",
+    "category": "Shoes",
+    "size": "38",
+    "price": "3500.00",
+    "description": "Good Condition",
+    "is_sold": false,
+    "image": "products/NB_Fuel_Cell_Supercomp_Trainer_V3.png"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 20,
+  "fields": {
+    "name": "Onitsuka Mexico 66",
+    "category": "Shoes",
+    "size": "42",
+    "price": "3800.00",
+    "description": "Good Condition",
+    "is_sold": false,
+    "image": "products/Onitsuka_Mexico_66.png"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 21,
+  "fields": {
+    "name": "Team USA Shorts",
+    "category": "Shorts",
+    "size": "M",
+    "price": "450.00",
+    "description": "Great",
+    "is_sold": false,
+    "image": "products/Team_USA_Shorts.png"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 22,
+  "fields": {
+    "name": "Milwaukee Bucks Shorts",
+    "category": "Shorts",
+    "size": "L",
+    "price": "300.00",
+    "description": "Good",
+    "is_sold": false,
+    "image": "products/Bucks_shorts.png"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 23,
+  "fields": {
+    "name": "Carharrt Cargo Shorts",
+    "category": "Shorts",
+    "size": "L",
+    "price": "500.00",
+    "description": "Good",
+    "is_sold": false,
+    "image": "products/Carrhart_Cargo_Shorts.png"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 24,
+  "fields": {
+    "name": "TNF Windbreaker",
+    "category": "Jacket",
+    "size": "L",
+    "price": "1000.00",
+    "description": "GoreTex",
+    "is_sold": false,
+    "image": "products/TNF_Windbreaker.png"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 25,
+  "fields": {
+    "name": "Lacoste Harrington Jacket",
+    "category": "Jacket",
+    "size": "L",
+    "price": "1300.00",
+    "description": "Great Condition",
+    "is_sold": false,
+    "image": "products/Lacoste_Harrington_Jacket.png"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 26,
+  "fields": {
+    "name": "Uniqlo Fleece Jacket",
+    "category": "Jacket",
+    "size": "M",
+    "price": "800.00",
+    "description": "Great",
+    "is_sold": false,
+    "image": "products/uniqlo_fleece.png"
+  }
+},
+{
+  "model": "store.order",
+  "pk": 1,
+  "fields": {
+    "full_name": "Jed Cyrus Juario",
+    "address": "Virginia Homes, Iponan, CDOC",
+    "total_paid": "53250.00",
+    "created_at": "2026-03-13T17:57:07.177Z",
+    "items": []
+  }
+},
+{
+  "model": "store.order",
+  "pk": 2,
+  "fields": {
+    "full_name": "Joshua Manlangit",
+    "address": "opol, Misamis Oriental",
+    "total_paid": "12312312.00",
+    "created_at": "2026-03-13T18:02:41.761Z",
+    "items": []
+  }
+}
+]

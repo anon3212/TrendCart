@@ -1,52 +1,64 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-<head>
+  <head>
     <title>Your Cart</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light">
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet" />
+  </head>
+  <body class="bg-light">
     <nav class="navbar navbar-dark bg-dark mb-4">
-        <div class="container">
-            <a class="navbar-brand" href="{% url 'product_list' %}">Vintage Point</a>
-        </div>
+      <div class="container">
+        <a class="navbar-brand" href="{% url 'product_list' %}">Trend Cart</a>
+      </div>
     </nav>
 
     <div class="container">
-        <h2 class="mb-4">Your Shopping Cart</h2>
-        <div class="row">
-            <div class="col-md-8">
-                {% for product in products %}
-                <div class="card mb-3">
-                    <div class="card-body d-flex justify-content-between align-items-center">
-                        <div>
-                            <h5 class="card-title">{{ product.name }}</h5>
-                            <p class="mb-0 text-success">₱{{ product.price }}</p>
-                        </div>
-                        <a href="{% url 'remove_from_cart' product.id %}" class="btn btn-sm btn-danger">Remove</a>
-                    </div>
-                </div>
-                {% empty %}
-                <div class="alert alert-info">
-                    Your cart is empty. <a href="{% url 'product_list' %}" class="alert-link">Go back shopping!</a>
-                </div>
-                {% endfor %}
+      <h2 class="mb-4">Your Shopping Cart</h2>
+      <div class="row">
+        <div class="col-md-8">
+          {% for product in products %}
+          <div class="card mb-3">
+            <div
+              class="card-body d-flex justify-content-between align-items-center">
+              <div>
+                <h5 class="card-title">{{ product.name }}</h5>
+                <p class="mb-0 text-success">₱{{ product.price }}</p>
+              </div>
+              <a
+                href="{% url 'remove_from_cart' product.id %}"
+                class="btn btn-sm btn-danger"
+                >Remove</a
+              >
             </div>
-            
-            {% if products %}
-            <div class="col-md-4">
-                <div class="card p-3 shadow-sm">
-                    <h4>Total: ₱{{ total }}</h4>
-                    <hr>
-                    <a href="{% url 'checkout' %}" class="btn btn-success btn-lg w-100">
-                        Proceed to Checkout
-                    </a>
-                    <a href="{% url 'product_list' %}" class="btn btn-link w-100 mt-2 text-decoration-none text-muted">
-                        ← Continue Shopping
-                    </a>
-                </div>
-            </div>
-            {% endif %}
+          </div>
+          {% empty %}
+          <div class="alert alert-info">
+            Your cart is empty.
+            <a href="{% url 'product_list' %}" class="alert-link"
+              >Go back shopping!</a
+            >
+          </div>
+          {% endfor %}
         </div>
+
+        {% if products %}
+        <div class="col-md-4">
+          <div class="card p-3 shadow-sm">
+            <h4>Total: ₱{{ total }}</h4>
+            <hr />
+            <a href="{% url 'checkout' %}" class="btn btn-success btn-lg w-100">
+              Proceed to Checkout
+            </a>
+            <a
+              href="{% url 'product_list' %}"
+              class="btn btn-link w-100 mt-2 text-decoration-none text-muted">
+              ← Continue Shopping
+            </a>
+          </div>
+        </div>
+        {% endif %}
+      </div>
     </div>
-</body>
+  </body>
 </html>

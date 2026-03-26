@@ -60,18 +60,29 @@ def checkout(request):
     total = sum(p.price for p in products)
 
     if request.method == 'POST':
-        # 1. Create the Order record
+        # 1. Create the main Order record
         order = Order.objects.create(
             full_name=request.POST.get('name'),
             address=request.POST.get('address'),
             total_paid=total
         )
-        order.items.set(products)
         
-        # 2. Mark items as SOLD so they disappear from the shop
+        # 2. Manually create OrderItem for each product to save the price
+        # This replaces: order.items.set(products)
+        from .models import OrderItem # Ensure you import this
+        
+        for product in products:
+            OrderItem.objects.create(
+                order=order,
+                product=product,
+                price=product.price,  # This fixes the (1048, "Column 'price' cannot be null") error
+                quantity=1            # You can adjust this if you add quantity logic later
+            )
+        
+        # 3. Mark items as SOLD
         products.update(is_sold=True)
         
-        # 3. Clear the cart
+        # 4. Clear the cart
         request.session['cart'] = []
         
         return render(request, 'store/success.html')

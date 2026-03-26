@@ -76,7 +76,7 @@ WSGI_APPLICATION = 'core.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'thrift_db',       # The name you gave in Workbench
+        'NAME': 'VintagePoint',       # The name you gave in Workbench
         'USER': 'root',            # Your MySQL username
         'PASSWORD': 'password', # Your MySQL password
         'HOST': '127.0.0.1',
