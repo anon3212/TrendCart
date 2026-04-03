@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | Trend Cart</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet" />
+
+    <style>
+      body {
+        /* This creates a dark overlay over a vintage-style background image */
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+          url("https://i.postimg.cc/nr79vGv5/Red-and-Black-Retro-Landscape-You-Tube-Thumbnail-background-(1).png");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        min-height: 100vh;
+      }
+
+      /* Glassmorphism effect: makes the card slightly translucent */
+      .login-card {
+        max-width: 400px;
+        width: 100%;
+        border-radius: 15px;
+        border: none;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+
+      .btn-primary {
+        background-color: #000 !important; /* Darker button to match Trend Cart style */
+        border: none;
+      }
+
+      .btn-primary:hover {
+        background-color: #333 !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      class="container d-flex justify-content-start align-items-center ps-md-1"
+      style="min-height: 100vh">
+      <div class="card login-card p-4">
+        <div class="text-center mb-4">
+          <h2 class="fw-bold">TREND CART</h2>
+          <p class="text-muted">Please login to view our vintage items</p>
+        </div>
+
+        <form method="POST">
+          {% csrf_token %} {% if form.errors %}
+          <div class="alert alert-danger p-2 small">
+            Invalid username or password.
+          </div>
+          {% endif %}
+
+          <div class="mb-3">
+            <label class="form-label small fw-bold">Username</label>
+            <input
+              type="text"
+              name="username"
+              class="form-control"
+              placeholder="Enter username"
+              required />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label small fw-bold">Password</label>
+            <input
+              type="password"
+              name="password"
+              class="form-control"
+              placeholder="Enter password"
+              required />
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 py-2 mt-2">
+            Login
+          </button>
+        </form>
+
+        <div class="text-center mt-3">
+          <p class="small">
+            New to Trend Cart?
+            <a
+              href="{% url 'register' %}"
+              class="text-decoration-none fw-bold text-dark"
+              >Create an account</a
+            >
+          </p>
+        </div>
+
+        <div class="text-center mt-3 border-top pt-3">
+          <small class="text-muted"
+            >Admin access?
+            <a href="/admin/" class="text-decoration-none text-secondary"
+              >Click here</a
+            ></small
+          >
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

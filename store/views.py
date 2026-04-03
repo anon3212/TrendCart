@@ -2,7 +2,14 @@ from django.shortcuts import render
 from .models import Product, Order
 from django.shortcuts import redirect, get_object_or_404
 from django.db.models import Q
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import render
+from django.contrib.auth.forms import UserCreationForm
+from django.shortcuts import render, redirect
+from django.contrib import messages
+from .forms import UserUpdateForm, ProfileUpdateForm
 
+@login_required
 def product_list(request):
     category_name = request.GET.get('category')
     search_query = request.GET.get('search')
@@ -20,6 +27,45 @@ def product_list(request):
         )
         
     return render(request, 'store/product_list.html', {'products': products})
+
+@login_required
+def profile_view(request):
+    # 'request.user' contains all the info about the logged-in person
+    return render(request, 'store/profile.html', {
+        'user': request.user
+    })
+
+@login_required
+def edit_profile(request):
+    if request.method == 'POST':
+        # Logic to save first_name, last_name, email, and bio
+        user = request.user
+        user.first_name = request.POST.get('first_name')
+        user.last_name = request.POST.get('last_name')
+        user.email = request.POST.get('email')
+        user.save()
+        
+        profile = user.profile
+        profile.bio = request.POST.get('bio')
+        if request.FILES.get('profile_pic'):
+            profile.profile_pic = request.FILES.get('profile_pic')
+        profile.save()
+        
+        return redirect('profile')
+    
+    return render(request, 'store/edit_profile.html')
+
+def register(request):
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            form.save() # This saves the user to your MySQL database
+            username = form.cleaned_data.get('username')
+            messages.success(request, f'Account created for {username}! You can now login.')
+            return redirect('login')
+    else:
+        form = UserCreationForm()
+    return render(request, 'store/register.html', {'form': form})
 
 def add_to_cart(request, product_id):
     # Get the cart from the session, or create an empty list if it doesn't exist
